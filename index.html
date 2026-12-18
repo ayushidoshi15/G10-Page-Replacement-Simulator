@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Interactive Page Replacement Simulator for FIFO, LRU and Optimal algorithms.">
+
+    <title>Page Replacement Simulator | OS Visual Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">OS</div>
+
+                <div>
+                    <h2>OS Visual Lab</h2>
+                    <p>Operating System Learning</p>
+                </div>
+            </div>
+
+            <div class="nav-heading">MAIN MENU</div>
+
+            <nav class="navigation">
+
+                <a href="#overview" class="nav-link active">
+                    <span>⌂</span>
+                    Overview
+                </a>
+
+                <a href="#simulation" class="nav-link">
+                    <span>▦</span>
+                    Simulation
+                </a>
+
+                <a href="#comparison" class="nav-link">
+                    <span>⇄</span>
+                    Comparison
+                </a>
+
+                <a href="#learning" class="nav-link">
+                    <span>▤</span>
+                    Learning Centre
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-info">
+                    <span class="online-dot"></span>
+                    Simulator Ready
+                </div>
+
+                <div class="team-info">
+                    <p>PROJECT GROUP</p>
+                    <h3>G10 | Team Explorers</h3>
+                    <span>Page Replacement Project</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="top-header">
+
+                <div>
+                    <p class="breadcrumb">
+                        OPERATING SYSTEMS / MEMORY MANAGEMENT
+                    </p>
+
+                    <h1>Page Replacement Simulator</h1>
+
+                    <p class="header-description">
+                        Visualize and compare FIFO, LRU and Optimal
+                        page replacement algorithms.
+                    </p>
+                </div>
+
+                <div class="header-status">
+                    <span class="online-dot"></span>
+                    System Online
+                </div>
+
+            </header>
+
+
+            <!-- ================= OVERVIEW ================= -->
+
+            <section id="overview" class="section">
+
+                <div class="hero-card">
+
+                    <div class="hero-content">
+
+                        <span class="hero-label">
+                            INTERACTIVE LEARNING EXPERIENCE
+                        </span>
+
+                        <h2>
+                            Understand Memory Management
+                            <span>Visually.</span>
+                        </h2>
+
+                        <p>
+                            Explore how operating systems manage
+                            memory using page replacement algorithms.
+                            Run simulations, observe page hits and
+                            faults, and compare algorithm performance.
+                        </p>
+
+                        <a href="#simulation" class="primary-link">
+                            Start Simulation →
+                        </a>
+
+                    </div>
+
+                    <div class="hero-visual">
+
+                        <div class="visual-heading">
+                            MEMORY FRAMES
+                        </div>
+
+                        <div class="mini-frames">
+                            <div>01</div>
+                            <div>02</div>
+                            <div>03</div>
+                        </div>
+
+                        <div class="visual-caption">
+                            <span class="online-dot"></span>
+                            Memory visualization
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OVERVIEW STATISTICS -->
+
+                <div class="overview-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">▦</div>
+                        <p>Algorithms Available</p>
+                        <h3>03</h3>
+                        <span>FIFO · LRU · Optimal</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">▤</div>
+                        <p>Simulation Steps</p>
+                        <h3 id="overviewSteps">00</h3>
+                        <span>Page references processed</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <p>Page Hits</p>
+                        <h3 id="overviewHits">00</h3>
+                        <span>Pages already in memory</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">!</div>
+                        <p>Page Faults</p>
+                        <h3 id="overviewFaults">00</h3>
+                        <span>Pages requiring loading</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ALGORITHMS ================= -->
+
+            <section class="section" id="algorithms">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">MEMORY MANAGEMENT</p>
+                        <h2>Explore Algorithms</h2>
+                    </div>
+
+                    <span class="section-note">
+                        3 Available Algorithms
+                    </span>
+
+                </div>
+
+
+                <div class="algorithm-grid">
+
+                    <article class="algorithm-card fifo-card">
+
+                        <div class="algorithm-top">
+                            <span class="algorithm-number">01</span>
+                            <span class="algorithm-symbol">FIFO</span>
+                        </div>
+
+                        <h3>First In First Out</h3>
+
+                        <p>
+                            Replaces the page that entered memory
+                            first, following a queue-based approach.
+                        </p>
+
+                        <div class="algorithm-footer">
+                            <span>Queue Based</span>
+                            <span>→</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="algorithm-card lru-card">
+
+                        <div class="algorithm-top">
+                            <span class="algorithm-number">02</span>
+                            <span class="algorithm-symbol">LRU</span>
+                        </div>
+
+                        <h3>Least Recently Used</h3>
+
+                        <p>
+                            Replaces the page that has not been
+                            accessed for the longest period of time.
+                        </p>
+
+                        <div class="algorithm-footer">
+                            <span>Past Usage Based</span>
+                            <span>→</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="algorithm-card optimal-card">
+
+                        <div class="algorithm-top">
+                            <span class="algorithm-number">03</span>
+                            <span class="algorithm-symbol">OPT</span>
+                        </div>
+
+                        <h3>Optimal Replacement</h3>
+
+                        <p>
+                            Replaces the page whose next use is
+                            farthest in the future.
+                        </p>
+
+                        <div class="algorithm-footer">
+                            <span>Future Reference Based</span>
+                            <span>→</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SIMULATION ================= -->
+
+            <section id="simulation" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">INTERACTIVE WORKSPACE</p>
+                        <h2>Simulation Workspace</h2>
+                    </div>
+
+                    <span class="ready-badge">
+                        ● Ready to Simulate
+                    </span>
+
+                </div>
+
+
+                <!-- INPUT PANEL -->
+
+                <div class="workspace-card">
+
+                    <div class="workspace-heading">
+                        <div>
+                            <h3>Simulation Configuration</h3>
+                            <p>Enter your memory and page details.</p>
+                        </div>
+
+                        <span class="step-label">STEP 01</span>
+                    </div>
+
+
+                    <div class="input-grid">
+
+                        <div class="form-group">
+
+                            <label for="referenceString">
+                                Page Reference String
+                            </label>
+
+                            <input
+                                type="text"
+                                id="referenceString"
+                                placeholder="Example: 1, 2, 3, 4, 1, 2, 5"
+                            >
+
+                            <small>
+                                Enter page numbers separated by commas.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="frameCount">
+                                Number of Frames
+                            </label>
+
+                            <input
+                                type="number"
+                                id="frameCount"
+                                min="1"
+                                max="10"
+                                value="3"
+                            >
+
+                            <small>
+                                Choose between 1 and 10 frames.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="algorithm">
+                                Replacement Algorithm
+                            </label>
+
+                            <select id="algorithm">
+
+                                <option value="FIFO">FIFO</option>
+                                <option value="LRU">LRU</option>
+                                <option value="Optimal">Optimal</option>
+
+                            </select>
+
+                            <small>
+                                Select the algorithm to simulate.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SAMPLE INPUT -->
+
+                    <div class="sample-input">
+                        <span>TRY SAMPLE:</span>
+
+                        <button type="button" id="sampleButton">
+                            Load Sample Data
+                        </button>
+                    </div>
+
+
+                    <!-- SIMULATION CONTROLS -->
+
+                    <div class="control-buttons">
+
+                        <button id="runButton" class="run-button">
+                            ▶ Run All
+                        </button>
+
+                        <button id="nextButton" class="next-button">
+                            Next Step →
+                        </button>
+
+                        <button id="resetButton" class="reset-button">
+                            ↻ Reset
+                        </button>
+
+                    </div>
+
+                    <div id="message" class="message" role="status"
+                        aria-live="polite"></div>
+
+                </div>
+
+
+                <!-- MEMORY VISUALIZATION -->
+
+                <div class="workspace-card memory-card">
+
+                    <div class="workspace-heading">
+
+                        <div>
+                            <h3>Memory Frame Visualization</h3>
+                            <p>Watch pages enter and leave memory.</p>
+                        </div>
+
+                        <span class="step-label" id="stepCounter">
+                            STEP 00 / 00
+                        </span>
+
+                    </div>
+
+
+                    <div class="legend">
+
+                        <span>
+                            <i class="legend-box hit-color"></i>
+                            Page Hit
+                        </span>
+
+                        <span>
+                            <i class="legend-box fault-color"></i>
+                            Page Fault
+                        </span>
+
+                        <span>
+                            <i class="legend-box empty-color"></i>
+                            Empty Frame
+                        </span>
+
+                    </div>
+
+
+                    <div class="memory-display" id="memoryDisplay">
+
+                        <p class="empty-state">
+                            Your memory frames will appear here
+                            after running the simulation.
+                        </p>
+
+                    </div>
+
+
+                    <div class="current-status" id="currentStatus">
+                        Waiting for simulation...
+                    </div>
+
+                </div>
+
+
+                <!-- SIMULATION TABLE -->
+
+                <div class="workspace-card table-card">
+
+                    <div class="workspace-heading">
+
+                        <div>
+                            <h3>Page Replacement Trace</h3>
+                            <p>Detailed step-by-step execution history.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table id="simulationTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Page</th>
+                                    <th>Memory Frames</th>
+                                    <th>Status</th>
+                                    <th>Replaced Page</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="simulationTableBody">
+
+                                <tr>
+                                    <td colspan="5" class="empty-table">
+                                        No simulation data available.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULTS -->
+
+                <div class="results-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-label">PERFORMANCE ANALYSIS</p>
+                            <h2>Simulation Results</h2>
+                        </div>
+                    </div>
+
+
+                    <div class="result-grid">
+
+                        <div class="result-card">
+                            <p>Total Page References</p>
+                            <h3 id="totalReferences">0</h3>
+                        </div>
+
+                        <div class="result-card hit-result">
+                            <p>Total Page Hits</p>
+                            <h3 id="hits">0</h3>
+                        </div>
+
+                        <div class="result-card fault-result">
+                            <p>Total Page Faults</p>
+                            <h3 id="faults">0</h3>
+                        </div>
+
+                        <div class="result-card">
+                            <p>Hit Ratio</p>
+                            <h3 id="hitRatio">0%</h3>
+                        </div>
+
+                        <div class="result-card">
+                            <p>Fault Ratio</p>
+                            <h3 id="faultRatio">0%</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= COMPARISON ================= -->
+
+            <section id="comparison" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">ALGORITHM ANALYSIS</p>
+                        <h2>Algorithm Comparison</h2>
+                    </div>
+
+                    <span class="section-note">
+                        Lower page faults are better
+                    </span>
+
+                </div>
+
+
+                <div class="workspace-card">
+
+                    <div class="workspace-heading">
+                        <div>
+                            <h3>Page Fault Comparison</h3>
+                            <p>
+                                Compare FIFO, LRU and Optimal
+                                using the same reference string.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div id="comparisonContent">
+
+                        <p class="empty-state">
+                            Run a simulation to view the comparison.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= LEARNING CENTRE ================= -->
+
+            <section id="learning" class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">UNDERSTAND THE CONCEPT</p>
+                        <h2>Learning Centre</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="learning-grid">
+
+                    <article class="learning-card">
+
+                        <h3>What is Page Replacement?</h3>
+
+                        <p>
+                            Page replacement is a memory management
+                            technique used by an operating system.
+                            When memory frames are full and a new
+                            page is required, the operating system
+                            selects an existing page for replacement.
+                        </p>
+
+                    </article>
+
+
+                    <article class="learning-card">
+
+                        <h3>What is a Page Hit?</h3>
+
+                        <p>
+                            A page hit occurs when the requested
+                            page is already available in one of
+                            the memory frames.
+                        </p>
+
+                    </article>
+
+
+                    <article class="learning-card">
+
+                        <h3>What is a Page Fault?</h3>
+
+                        <p>
+                            A page fault occurs when the requested
+                            page is not available in memory and
+                            must be loaded.
+                        </p>
+
+                    </article>
+
+
+                    <article class="learning-card">
+
+                        <h3>What are Memory Frames?</h3>
+
+                        <p>
+                            Frames are fixed-size blocks of
+                            physical memory used to store pages
+                            loaded from virtual memory.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="optimal-note">
+                    <h3>Important Note: Optimal Algorithm</h3>
+
+                    <p>
+                        The Optimal Page Replacement Algorithm
+                        replaces the page whose next use is
+                        farthest in the future. It provides the
+                        minimum possible page faults for a given
+                        reference string and frame count.
+
+                        However, it is a theoretical benchmark
+                        because actual operating systems cannot
+                        know future page references in advance.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="footer">
+
+                <h3>OS Visual Lab</h3>
+
+                <p>
+                    Page Replacement Simulator | G10 – Team Explorers
+                </p>
+
+                <p class="copyright">
+                    Interactive Operating System Learning Project
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
